@@ -1,0 +1,17 @@
+{
+  "id": "pf1-ai",
+  "title": "PF1 Artificial Intelligence",
+  "description": "Artificial Intelligence actors for Pathfinder 1e.",
+  "version": "0.2.0-alpha.5",
+  "authors": [{ "name": "Harrison Pearson" }],
+  "compatibility": { "minimum": "14.371", "verified": "14", "maximum": "14" },
+  "relationships": {
+    "systems": [{ "id": "pf1", "type": "system", "compatibility": { "minimum": "12.1", "verified": "12.1", "maximum": "12.999.999" } }],
+    "recommends": [{ "id": "pf1-source-link", "type": "module", "compatibility": { "minimum": "0.5.0-alpha.2" } }]
+  },
+  "documentTypes": { "Actor": { "ai": { "htmlFields": ["details.biography.value", "details.notes.value", "details.host"] } } },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/ai.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "license": "LICENSE"
+}

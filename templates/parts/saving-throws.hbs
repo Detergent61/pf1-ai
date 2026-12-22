@@ -1,0 +1,8 @@
+<div class="info-box-joined saves">
+      {{#each system.attributes.savingThrows as |savingThrow id|}}
+      <div class="info-box saving-throw {{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
+        <h5><a class="rollable">{{label}}</a></h5>
+        <span class="value">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
+      </div>
+      {{/each}}
+    </div>

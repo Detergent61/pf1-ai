@@ -1,0 +1,52 @@
+<form class="{{cssClass}} flexcol" data-tooltip-class="pf1" autocomplete="off">
+  {{!-- Header and navigation follow PF1's vehicle sheet. --}}
+  <header class="sheet-header flexrow">
+    <img class="profile" src="{{actor.img}}" title="{{actor.name}}" data-edit="img">
+    <div class="header-details flexcol">
+        <h1 class="charname"><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "PF1.CharacterName"}}"></h1>
+        <ul class="summary options">
+          <li>Artificial Intelligence</li>
+          <li class="controls alignment" data-tooltip="PF1.Alignment"><span>{{labels.alignment}}</span><a class="control alignment"><i class="fa-solid fa-cog" inert></i></a></li>
+        </ul>
+    </div>
+  </header>
+  <nav class="sheet-navigation tabs" data-group="primary">
+    <a class="item" data-tab="summary">{{localize "PF1.Summary"}}</a>
+    <a class="item" data-tab="combat">{{localize "PF1.Combat"}}</a>
+    <a class="item" data-tab="feats">{{localize "PF1.Features"}}</a>
+    <a class="item" data-tab="skills">{{localize "PF1.Skills"}}</a>
+    <a class="item" data-tab="buffs">{{localize "PF1.Buffs"}}</a>
+    <a class="item" data-tab="description">{{localize "PF1.Description"}}</a>
+    <a class="item" data-tab="notes">{{localize "PF1.Notes"}}</a>
+    <a class="item" data-tab="settings">{{localize "PF1.Settings"}}</a>
+  </nav>
+  <section class="primary-body">
+    <div class="tab summary flexcol" data-group="primary" data-tab="summary">
+      {{> "modules/pf1-ai/templates/parts/statistics.hbs"}}
+      {{> "modules/pf1-ai/templates/parts/ability-scores.hbs"}}
+      <div class="info-box-header ai-saves">
+        <h3>{{localize "PF1.SavingThrowPlural"}}</h3>
+        {{> "modules/pf1-ai/templates/parts/saving-throws.hbs"}}
+      </div>
+      <div class="info-box-header ai-linked-actors">
+        <h3>Linked Actors</h3>
+        <ul class="item-list">{{#each linkedActors}}<li class="linked-actor flexrow"><img src="{{img}}" width="32" height="32" alt=""><a data-action="open-linked-actor" data-actor-id="{{id}}">{{name}}</a><span>{{kind}}</span></li>{{else}}<li class="hint">No actors are linked to this AI.</li>{{/each}}</ul>
+      </div>
+      {{> "modules/pf1-ai/templates/parts/languages.hbs"}}
+      {{> "modules/pf1-ai/templates/parts/quick-actions.hbs"}}
+    </div>
+    <div class="tab combat flexcol" data-group="primary" data-tab="combat">{{> "modules/pf1-ai/templates/parts/combat.hbs" sections=attacks}}</div>
+    <div class="tab features flexcol" data-group="primary" data-tab="feats">{{> "systems/pf1/templates/actors/parts/actor-features.hbs" sections=features}}</div>
+    <div class="tab skills flexcol{{#if skillsLocked}} locked{{/if}}" data-group="primary" data-tab="skills">{{> "systems/pf1/templates/actors/parts/actor-skills-front.hbs"}}</div>
+    <div class="tab buffs flexcol" data-group="primary" data-tab="buffs">{{> "systems/pf1/templates/actors/parts/actor-buffs.hbs" sections=buffs}}</div>
+    <div class="tab actor-description actor-notes flexcol" data-group="primary" data-tab="description">
+      <div class="primary-content">{{editor biographyHTML target="system.details.biography.value" toggle=_editorState.system.details.biography.value button=_editorState.system.details.biography.value engine="prosemirror" editable=editable}}</div>
+    </div>
+    <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes"><div class="primary-content">{{editor notesHTML target="system.details.notes.value" toggle=_editorState.system.details.notes.value button=_editorState.system.details.notes.value engine="prosemirror" editable=editable}}</div></div>
+    <div class="tab settings flexcol" data-group="primary" data-tab="settings">
+      <h2>{{localize "PF1.SavingThrowPlural"}}</h2>
+      {{#each source.attributes.savingThrows}}<div class="form-group"><label>{{lookup @root.config.savingThrows @key}} · {{localize "PF1.CustomBonus"}}</label><input type="number" name="system.attributes.savingThrows.{{@key}}.base" value="{{base}}" data-dtype="Number"></div>{{/each}}
+      <div class="form-group"><label>{{localize "PF1.Initiative"}} · {{localize "PF1.CustomBonus"}}</label><input type="number" name="system.attributes.init.value" value="{{source.attributes.init.value}}" data-dtype="Number"></div>
+    </div>
+  </section>
+</form>

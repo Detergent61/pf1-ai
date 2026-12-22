@@ -1,0 +1,7 @@
+{
+  "name": "pf1-ai",
+  "version": "0.1.8",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/native.test.mjs" }
+}

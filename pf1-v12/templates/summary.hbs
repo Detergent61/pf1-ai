@@ -1,0 +1,34 @@
+<section class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
+  <div class="ai-summary-content">
+    <div class="hd-level"><div class="inputs">
+      <div class="info-box-joined level"><div class="info-box challenge-rating"><h5>{{localize "PF1.CR.Abbr"}}</h5>
+        <span name="system.details.cr.offset" class="value {{#if @root.edit}}text-box cr-input complex-input{{/if}}" data-user-value="{{@root.userValues.cr}}" data-dtype="Number" readonly>{{labels.cr}}</span>
+      </div></div>
+      <div class="info-box experience"><h5>{{localize "PF1.XP.Label"}}</h5><span class="value">{{system.details.xp.value}}</span></div>
+      <div class="info-box attribute initiative" data-tooltip-extended="init"><h5><a {{#if @root.play}}data-action="rollInit" class="rollable"{{/if}}>{{localize "PF1.Initiative.Label"}}</a></h5><span class="value">{{numberFormat system.attributes.init.total sign=true}}</span></div>
+    </div></div>
+    <div class="ability-scores"><ul class="ability-table">
+      <li class="header"><h4>{{localize "PF1.AbilityScore.one"}}</h4><h4>{{localize "PF1.Total"}}</h4><h4>{{localize "PF1.Modifier.one"}}</h4><h4>{{localize "PF1.Damage.Label"}}</h4><h4>{{localize "PF1.Drain"}}</h4><h4>{{localize "PF1.Penalty"}}</h4></li>
+      {{#each aiAbilities}}
+      <li class="ability" data-ability="{{@key}}" data-tooltip-extended="abilityScore.{{@key}}">
+        <h5 class="label"><a class="ability-name {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollAbility"{{/if}}>{{localize label}}</a></h5>
+        <div class="total"><span class="{{#if @root.edit}}text-box direct{{/if}}" name="system.abilities.{{@key}}.value" data-dtype="Number">{{total}}</span></div>
+        <div class="modifier">{{numberFormat mod sign=true}}</div>
+        <div class="damage"><span class="text-box direct allow-relative" name="system.abilities.{{@key}}.damage" data-dtype="Number">{{damage}}</span></div>
+        <div class="drain"><span class="text-box direct allow-relative" name="system.abilities.{{@key}}.drain" data-dtype="Number">{{drain}}</span></div>
+        <div class="penalty"><span class="text-box direct allow-relative" name="system.abilities.{{@key}}.userPenalty" data-dtype="Number">{{userPenalty}}</span></div>
+      </li>
+      {{/each}}
+    </ul></div>
+    <div class="info-box-header ai-saves"><h3>{{localize "PF1.SavingThrow.many"}}</h3>
+      <div class="info-box-joined saves">{{#each saves}}<div class="info-box saving-throw" data-save="{{@key}}" data-tooltip-extended="save.{{@key}}" {{#if @root.play}}data-action="rollSave"{{/if}}><h5>{{localize label}}</h5><span class="value">{{numberFormat total sign=true}}</span></div>{{/each}}</div>
+    </div>
+    <div class="info-box-header ai-linked-actors"><h3>Linked Actors</h3>
+      <ul class="ai-linked">{{#each linkedActors}}<li><img src="{{img}}"><a data-action="openLinkedAIHost" data-actor-id="{{id}}">{{name}}</a><span>{{kind}}</span></li>{{else}}<li class="hint">No actors are linked to this AI.</li>{{/each}}</ul>
+    </div>
+    <div class="info-box-header ai-languages"><h3>{{localize "PF1.Languages"}} {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-title="PF1.Languages" data-options="languages"><i class="fa-solid fa-edit"></i></a>{{/if}}</h3>
+      <ul class="traits-list tag-list">{{#each aiLanguages.selected}}<li class="tag">{{label}}</li>{{/each}}</ul>
+    </div>
+    <div class="quick-actions"><h3>{{localize "PF1.QuickActions"}}</h3><ol>{{#each quickActions}}<li class="item" {{#if @root.play}}data-action="useQuickItem"{{/if}} data-item-id="{{id}}" data-type="{{type}}" data-tooltip aria-label="{{name}}"><img src="{{img}}"></li>{{/each}}</ol></div>
+  </div>
+</section>

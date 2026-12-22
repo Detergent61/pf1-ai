@@ -1,0 +1,27 @@
+      <div class="hd-level flexcol" data-tooltip-extended="level">
+        <div class="inputs">
+          {{!-- Level --}}
+          <div class="info-box-joined level">
+            <div class="info-box challenge-rating">
+              <h5>{{localize "PF1.ChallengeRatingShort"}}</h5>
+              <span name="system.details.cr.base" data-dtype="Number" readonly class="value text-box cr-input">{{labels.cr}}</span>
+            </div>
+          </div>
+
+          {{!-- Experience --}}
+          {{#unless disableExperience}}
+          <div class="info-box experience">
+            <h5>{{localize "PF1.Experience"}}</h5>
+            <div class="value flexrow">
+              <span class="reward">{{system.details.xp.value}}</span>
+            </div>
+          </div>
+          {{/unless}}
+
+          {{!-- Initiative --}}
+          <div class="info-box attribute initiative" data-attribute="initiative" data-tooltip-extended="init">
+            <h5><a class="rollable">{{localize "PF1.Initiative"}}</a></h5>
+            <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
+          </div>
+        </div>
+      </div>

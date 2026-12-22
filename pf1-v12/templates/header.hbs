@@ -1,0 +1,18 @@
+<header class="sheet-header">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+  <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
+  <div class="header-details flexcol">
+    <h1 class="charname">
+      <input name="name" class="blended" type="text" value="{{actor.name}}" {{disabled (not @root.edit)}}
+        placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+    </h1>
+    <ul class="summary options ai-header-options">
+      <li>Artificial Intelligence</li>
+      <li class="alignment flexrow" data-tooltip-extended="alignment">
+        {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
+        {{#if @root.edit}}<a class="control alignment" data-action="selectAlignment"><i class="fa-solid fa-cog" inert></i></a>{{/if}}
+      </li>
+    </ul>
+    <div class="summary-text ai-processor-state">{{processorState}}</div>
+  </div>
+</header>

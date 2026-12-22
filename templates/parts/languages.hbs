@@ -1,0 +1,11 @@
+<div class="info-box-header ai-languages" data-tooltip-extended="proficiency.language">
+  <h3>
+    <label>{{localize "PF1.Languages"}}</label>
+    <a class="trait-selector" data-for="system.traits.languages" data-options="languages" data-tooltip="PF1.Languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </h3>
+  <ul class="traits-list tag-list">
+    {{#each system.traits.languages.selected}}
+    <li class="tag tag-id-{{cssId}}">{{label}}</li>
+    {{else}}<li class="hint">{{localize "PF1.None"}}</li>{{/each}}
+  </ul>
+</div>
