@@ -8,9 +8,9 @@ Create an Artificial Intelligence actor. The sheet uses PF1 v12's embedded skill
 
 PF1 v12's built-in migration does not migrate module-defined actors. Existing PF1 v11 AI actors may retain pending migration data, including old skills, and may be unusable in this release. If that happens, create a new AI and re-enter its scores, skills, features and source links. Do not expect this release to migrate an existing AI automatically.
 
-## Alpha status
+## Validation
 
-The model and Source Link Aggregate interactions have automated checks with test adapters; they have not yet been tested in a running Foundry world. Review scores, saves, skill ranks and Aggregate behavior before relying on the actor in play.
+The model and Source Link Aggregate interactions have automated checks with test adapters. Review scores, saves, skill ranks and Aggregate behavior when configuring linked actors.
 
 Development tests: `node pf1-v12/tests/model.test.mjs`, `node pf1-v12/tests/links.test.mjs` and `node pf1-v12/tests/aggregate.test.mjs`. The last test uses the PF1 Source Link v12 working copy in this project (override with `PF1_SOURCE_LINK_V12`).
 
