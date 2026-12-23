@@ -1,78 +1,51 @@
 # PF1 Artificial Intelligence
 
-## Project versions
+Adds an Artificial Intelligence actor type with a dedicated sheet, ability scores, saves, initiative, skills, feats, features, buffs, and PF1 rolls.
 
-| System | Source | Version |
-| --- | --- | --- |
-| PF1 v11 | repository root | 0.1.8 |
-| PF1 v12 | `pf1-v12/` | 0.2.0-alpha.5 |
+---
 
-The versioned distributions are in `dist/`. Pre-release versions are marked `alpha`.
+## Requirements
 
+- Pathfinder 1e 12.1 on Foundry VTT 14.371 or later in v14.
+- [PF1 Source Link](https://github.com/Detergent61/pf1-source-link) 0.5.2 or later is recommended for Aggregate linking.
 
-Artificial Intelligence actors for **Foundry VTT 13** and **PF1 11.11**.
+---
 
-## Install
+## Artificial Intelligence Actors
 
-Extract the `pf1-ai` folder from the 0.1.8 archive into Foundry's `Data/modules` directory, replacing the previous AI module, then reload Foundry. This archive contains only PF1 Artificial Intelligence. Source-link integration uses the separately installed PF1 Source Link 0.4.2 or later.
+Adds an Artificial Intelligence actor type with a dedicated sheet, ability scores, saves, initiative, skills, feats, features, buffs, and PF1 rolls.
 
-Create an actor and choose **Artificial Intelligence** in the type menu.
+---
 
-## AI sheet
+## Aggregate Hosts
 
-The actor uses the AI construction rules from the Technology Guide. It exposes Intelligence, Wisdom and Charisma, CR, alignment, initiative, saves, skills, feats, special abilities and notes. Physical defenses, senses, classes and racial Hit Dice belong to the host.
+Integrates with PF1 Source Link to link an AI to a host and apply Aggregate statistics and synchronized features. Source Link manages the host-side rules.
 
-Edit mental scores directly in PF1's normal ability table. The former advancement values migrate into these scores once. Features, skills and buffs use the native PF1 tabs; CR and initiative use native controls, and all three saving throws appear on Summary. Technologist is copied from PF1's compendium when the actor is created and counted as a bonus feat.
+---
 
-The layout follows PF1's vehicle sheet, with Artificial Intelligence and Alignment cells below the name. Summary starts with PF1's haunt-style CR, Experience and Initiative row above mental ability scores and Saving Throws. Initiative shows its signed total and is rolled by selecting its label; edit its custom bonus on Settings. Linked Actors, a Languages section with wrapping entries, and PF1's standard Quick Actions bar follow. Enable Show in Quickbar on an item to add it to this bar. Combat provides PF1's standard attack categories, filters, item actions and charge controls. Description has its own tab. Features, skills and buffs retain their native PF1 tabs.
+## Installation
 
-Linked Actors lists world actors whose actor-wide or item-scoped Source Link points to this AI, once per actor. It does not enumerate canvas token instances. Selecting an entry opens the linked actor. To select class skills, unlock the native Skills list and use its CS checkboxes.
+- **PF1 v12:** version 0.2.5, source in [`pf1-v12/`](pf1-v12/).
+- **PF1 v11:** version 0.1.8, source in the repository root.
 
-Construction notes are advisory so the GM can apply special abilities and exceptions. Binary is the initial language, matching the supplied d20PFSRD reference; Androffan is available through PF1's language selector.
+Download the appropriate ZIP from the repository’s [Releases](../../releases) page. Shut down Foundry and extract it. Place the extracted module folder in `Data/modules`; if the archive contains files at its root, place those files inside a `Data/modules/pf1-ai` folder. Confirm that `Data/modules/pf1-ai/module.json` exists. Enable the module and its required dependencies in the world. Install only the distribution matching your PF1 and Foundry versions; both release lines use the same module ID.
 
-## Aggregate hosts
+These repositories are private, so Foundry cannot use an unauthenticated GitHub release URL as an automatic installation or update manifest. Download the ZIP from GitHub when updating.
 
-On a robot's **Settings → Source Link**, select the AI and enable **Use aggregate rules**. The Source Link heading identifies **Normal source link**, **Familiar** or **Aggregate**. Familiar and aggregate rules are mutually exclusive.
+---
 
-Aggregate mode supplies the AI's mental statistics, alignment, higher skill ranks and additional languages to PF1's normal preparation. It uses Intelligence for initiative and recalculates Will with the AI's Wisdom. The robot retains its physical statistics, BAB, base saves and existing abilities.
+## Usage
 
-The module uses `Compendium.oloringal-pf1.monster-templates.Item.VanaYvYyC1YFCnfh` as its Aggregate baseline when available. The fallback reproduces the supplied template description and uses `systems/pf1/icons/skills/violet_07.jpg`. An existing Aggregate template on the robot is reused, preserving its description and unrelated data. Source Link supplies CR +1 and bonus feat/rank accounting without duplicating its own adjustments. Disabling aggregate mode restores an existing template to its previous data; module-added templates and inherited feature copies are removed.
+Create an Artificial Intelligence actor and configure its sheet. For an Aggregate, open the host actor’s Source Link controls and select the AI and Aggregate rules. The [PF1 v12 guide](pf1-v12/README.md) describes existing-actor migration limitations; older module-defined AI actors may need to be recreated.
 
-Manage All-Around Vision manually with a buff. The old sensor toggle and its generated feature are removed. Configure the robot's token vision using its own sensors.
+---
 
-Aggregate skill ranks inherited from the AI use the same blue highlighting as familiar benefits. Mental scores, initiative and Will are also highlighted as AI-supplied values; skill tooltips show the AI's ranks, the robot's own ranks and the difference.
+## License
 
-Edit mental scores and track the AI's mental damage/drain on the AI actor. The GM determines whether destruction of a robot also destroys a wholly contained AI, and handles any replacement XP award.
+See [LICENSE](LICENSE) for the GNU General Public License.
 
-## Source formulas
+---
 
-PF1 Source Link supplies the existing paths. No second linking engine is added by `pf1-ai`.
+## Credits
 
-| Scope | Example |
-| --- | --- |
-| Actor-wide source | `@_source.abilities.int.mod` |
-| Item's source | `@item._source.abilities.int.mod` |
-| AI CR | `@_source.details.cr.total` |
-| AI's effective HD for saves | `@_source.ai.effectiveHD` |
-
-AI actors retain a zero HD compatibility value; use their CR when a formula specifically needs the AI's effective HD.
-
-## Development and validation
-
-Source Link is maintained in its own repository. For integration tests, clone `pf1-source-link` alongside this repository; the tests use its `pf1-v11` and `pf1-v12` directories. Alternatively, set `PF1_SOURCE_LINK_V11` and `PF1_SOURCE_LINK_V12` to the corresponding source directories. Build the AI-only installation archive with `./build.ps1`. The archive includes the AI runtime files, license and README; development tests remain in the project.
-
-Run `node tests/native.test.mjs` for checks against actual PF1 11.11 actor, Change and sheet code. The default reference location is a sibling `pf1-power-systems/.references/pf1` checkout; `PF1_REFERENCE` can point to another PF1 11.11 source tree. Rendering checks also use that sibling's Handlebars reference.
-
-Run `node ../pf1-source-link/pf1-v11/tests/source-link.test.mjs` for the Source Link regression suite. The optional Damage Suite integration requires its adjacent source checkout.
-
-Validation includes the published Analyst AI, Security AI and Security Mannequin statistics, mental damage/drain, native Changes and rolls, source refresh, sheet rendering, aggregate synchronization/removal, and mode selection. These are automated runtime-adapter checks; installation in a running Foundry world remains to be tested.
-
-## References and credits
-
-- [AI rules supplied by the user](https://www.d20pfsrd.com/bestiary/monster-listings/templates/artificial-intelligence-ai/)
-- [Technology Guide AI and Aggregate reference](https://legacy.aonprd.com/technologyGuide/ai.html)
-- [PF1 11.11 source](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/tree/v11.11)
-
-PF1 Artificial Intelligence is GPL-3.0-or-later. It extends PF1's existing classes and uses its installed templates and compendium content. Credit to the Pathfinder 1e for Foundry VTT team for those implementations.
-
-Source Link retains its MIT license and attribution to Mana (MKAh)'s original Companion Link / Actor Link module.
+Designed for the Pathfinder 1e Technology Guide AI rules and integrates with PF1 Source Link.
