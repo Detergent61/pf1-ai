@@ -3,19 +3,64 @@
   "title": "PF1 Artificial Intelligence",
   "description": "Artificial Intelligence actors for Pathfinder 1e, using the Technology Guide AI rules and native PF1 items and rolls.",
   "version": "0.1.8",
-  "authors": [{ "name": "Harrison Pearson" }],
-  "compatibility": { "minimum": "13", "verified": "13", "maximum": "13" },
+  "authors": [
+    {
+      "name": "Detergent"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
   "relationships": {
-    "systems": [{ "id": "pf1", "type": "system", "compatibility": { "minimum": "11.11", "verified": "11.11", "maximum": "11.11" } }],
-    "recommends": [{ "id": "pf1-source-link", "type": "module", "compatibility": { "minimum": "0.4.2" } }]
+    "systems": [
+      {
+        "id": "pf1",
+        "type": "system",
+        "compatibility": {
+          "minimum": "11.11",
+          "verified": "11.11",
+          "maximum": "11.11"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "pf1-source-link",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.4.2"
+        }
+      }
+    ]
   },
   "documentTypes": {
     "Actor": {
-      "ai": { "htmlFields": ["details.biography.value", "details.notes.value", "details.host"] }
+      "ai": {
+        "htmlFields": [
+          "details.biography.value",
+          "details.notes.value",
+          "details.host"
+        ]
+      }
     }
   },
-  "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/ai.css"],
-  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
-  "license": "LICENSE"
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/ai.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "license": "LICENSE",
+  "url": "https://github.com/Detergent61/pf1-ai",
+  "manifest": "https://raw.githubusercontent.com/Detergent61/pf1-ai/main/module.json",
+  "download": "https://github.com/Detergent61/pf1-ai/releases/download/v0.1.8/pf1-ai-0.1.8-pf1-v11-foundry.zip"
 }
